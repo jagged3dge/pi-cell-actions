@@ -90,8 +90,10 @@ The run action runs a code block in your login shell, outside any sandbox.
 
 ```sh
 npm install
-npm run check        # typecheck, then verify the patched pi internals still resolve
+npm run check        # typecheck, validate the pi manifest, verify the patched pi internals resolve
 ```
+
+Run one check on its own with `npm run typecheck`, `npm run check:package`, or `npm run check:patches`.
 
 `npm run typecheck` also needs an installed pi, because the extension is type-checked against the
 real component and TUI classes.
@@ -106,6 +108,7 @@ real component and TUI classes.
 | `cell-actions/run.ts` | Runs shell code blocks |
 | `lib/pi-patcher/` | Layered, reload-safe patches on pi internals |
 | `lib/custom-tui/` | The chip, action strip and cell chrome helpers it uses |
+| `scripts/check-package.ts` | Validates the `pi` manifest in `package.json` |
 | `scripts/check-patches.ts` | Resolves the patched pi internals and reports the ones that moved |
 
 The source files arrived from a larger personal extensions tree and are otherwise unchanged. Tests

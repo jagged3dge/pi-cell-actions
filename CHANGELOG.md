@@ -10,7 +10,10 @@ First release as an installable pi package, maintained as a fork of
 - `package.json` with a `pi` manifest, so the extension installs with
   `pi install git:github.com/jagged3dge/pi-cell-actions`.
 - `npm run check:patches`, which resolves every pi internal the extension patches and reports the
-  ones that moved. `npm run check` runs it after a typecheck.
+  ones that moved.
+- `npm run check:package`, which validates the `pi` manifest and rejects host packages listed as
+  dependencies.
+- `npm run check`, which runs the typecheck and both checks.
 - TypeScript typechecking against the installed pi packages.
 - CI that runs the checks on push, pull request, and a weekly pi release check.
 

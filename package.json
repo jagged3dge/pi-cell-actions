@@ -36,7 +36,8 @@
   "scripts": {
     "typecheck": "tsc --noEmit",
     "check:patches": "node scripts/check-patches.ts",
-    "check": "npm run typecheck && npm run check:patches"
+    "check": "npm run typecheck && npm run check:package && npm run check:patches",
+    "check:package": "node scripts/check-package.ts"
   },
   "peerDependencies": {
     "@earendil-works/pi-coding-agent": "*",
