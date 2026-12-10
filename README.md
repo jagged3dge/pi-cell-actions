@@ -1,16 +1,54 @@
 # pi cell actions
 
-A dump of one extension from my personal [pi](https://www.npmjs.com/package/@earendil-works/pi-coding-agent)
-extensions. It makes the fullscreen chat feel less read-only: copies come from the source text, tables
-select like a spreadsheet, and every message gets a small action menu.
+A [pi](https://www.npmjs.com/package/@earendil-works/pi-coding-agent) extension that makes the
+fullscreen chat feel less read-only: copies come from the source text, tables select like a
+spreadsheet, and every message gets a small action menu.
 
-It's free to use as is, or to clone and change. It isn't a maintained package, so I don't plan to take
-issues or keep it working across pi releases.
+This repository is a maintained fork of [EJX537/pi-cell-actions](https://github.com/EJX537/pi-cell-actions).
+The original author published it as a code dump and does not plan to keep it working across pi
+releases. This fork packages it properly and keeps it loading on current pi versions. See
+[Maintenance](#maintenance) for what that means in practice.
+
+## Install
+
+Install the package straight from this repository:
+
+```sh
+pi install git:github.com/jagged3dge/pi-cell-actions
+```
+
+Pin a tag or commit if you want a stable copy:
+
+```sh
+pi install git:github.com/jagged3dge/pi-cell-actions@v1.0.0
+```
+
+Try it for one run without touching your settings:
+
+```sh
+pi -e git:github.com/jagged3dge/pi-cell-actions
+```
+
+To uninstall:
+
+```sh
+pi remove git:github.com/jagged3dge/pi-cell-actions
+```
+
+The selection features need pi's fullscreen mode. Settings live under `cellActions` in pi's
+`settings.json`, globally or per project:
+
+```json
+{ "cellActions": { "copyMarkdown": "rendered" } }
+```
+
+`copyMarkdown` sets what a Markdown selection copies. The default, `rendered`, copies the text as
+drawn, without Markdown syntax. `source` copies the raw Markdown, and whole table rows as Markdown rows.
 
 ## What it does
 
-**Copy from source text.** pi normally copies the rows it drew, so wrapped lines turn into newlines and
-gutters come along. With this extension, a selection copies the text each block came from.
+**Copy from source text.** pi normally copies the rows it drew, so wrapped lines turn into newlines
+and gutters come along. With this extension, a selection copies the text each block came from.
 
 | Selection over | Copies |
 | --- | --- |
@@ -31,34 +69,32 @@ gutters come along. With this extension, a selection copies the text each block 
 right. Click it for actions: copy, copy a table as Markdown, TSV or CSV, copy a tool call's input or
 output, and run a shell code block. Arrow keys, Enter and Esc work in the menu.
 
-## Warning
+## Compatibility
 
 This extension patches **private internals** of pi's TUI, such as the selection methods on
-`TuiAltScreen`. I wrote it against pi 1.8.0, and any later pi release may break it. The patch layer
-checks the private fields it reads and throws when they look wrong, so a mismatch fails loudly.
+`TuiAltScreen`. Those internals are not an API, so a pi release can move them at any time.
+
+Two things follow from that:
+
+- Patches are duck-typed and layered. A method that has gone missing is skipped, and a layer that
+  throws is dropped, so a bad upgrade degrades the extension instead of crashing pi.
+- `npm run check:patches` resolves every internal this extension patches against the installed pi
+  and fails loudly when one has moved. CI runs it on every push and on every new pi release.
+
+If a patch check fails after a pi upgrade, open an issue with the pi version (`pi --version`) and the
+failing target names.
 
 The run action runs a code block in your login shell, outside any sandbox.
 
-## Try it
-
-Clone the repo, then load the entry file:
+## Development
 
 ```sh
-pi -e ./cell-actions/index.ts
+npm install
+npm run check        # typecheck, then verify the patched pi internals still resolve
 ```
 
-The selection features need pi's fullscreen mode.
-
-Settings go under `cellActions` in pi's `settings.json`, globally or per project:
-
-```json
-{ "cellActions": { "copyMarkdown": "rendered" } }
-```
-
-`copyMarkdown` sets what a Markdown selection copies. The default, `rendered`, copies the text as
-drawn, without Markdown syntax. `source` copies the raw Markdown, and whole table rows as Markdown rows.
-
-## Layout
+`npm run typecheck` also needs an installed pi, because the extension is type-checked against the
+real component and TUI classes.
 
 | Path | What it is |
 | --- | --- |
@@ -70,9 +106,27 @@ drawn, without Markdown syntax. `source` copies the raw Markdown, and whole tabl
 | `cell-actions/run.ts` | Runs shell code blocks |
 | `lib/pi-patcher/` | Layered, reload-safe patches on pi internals |
 | `lib/custom-tui/` | The chip, action strip and cell chrome helpers it uses |
+| `scripts/check-patches.ts` | Resolves the patched pi internals and reports the ones that moved |
 
-The files are copied as they are from my larger extensions tree. The only change is that imports of the
-two shared packages now point at `lib/`. The tests stay behind, because they need that tree's harness.
+The source files arrived from a larger personal extensions tree and are otherwise unchanged. Tests
+stay behind in that tree, because they need its harness.
+
+## Maintenance
+
+This fork is maintained on a best-effort basis:
+
+- **Accepted:** fixes that keep the extension loading and behaving correctly on new pi releases,
+  packaging and documentation fixes.
+- **Not planned:** new features, or supporting pi versions older than the one in `devDependencies`.
+
+Version numbers follow semver for the package itself. A pi release that breaks a patched internal is
+reported in [CHANGELOG.md](CHANGELOG.md) rather than as a breaking version bump, since nothing in
+this package's own API changed.
+
+## Credits
+
+Original author: [EJX537](https://github.com/EJX537). This fork keeps the original MIT license and
+the original source code.
 
 ## License
 

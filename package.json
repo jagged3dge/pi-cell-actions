@@ -1,0 +1,51 @@
+{
+  "name": "pi-cell-actions",
+  "version": "1.0.0",
+  "description": "Copy from source text, select transcript tables like a spreadsheet, and open a per-cell action menu in the pi coding agent's fullscreen chat.",
+  "type": "module",
+  "keywords": [
+    "pi",
+    "pi-package",
+    "pi-extension",
+    "pi-tui",
+    "clipboard"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jagged3dge/pi-cell-actions.git"
+  },
+  "homepage": "https://github.com/jagged3dge/pi-cell-actions#readme",
+  "bugs": {
+    "url": "https://github.com/jagged3dge/pi-cell-actions/issues"
+  },
+  "engines": {
+    "node": ">=22.6.0"
+  },
+  "files": [
+    "cell-actions",
+    "lib",
+    "CHANGELOG.md"
+  ],
+  "pi": {
+    "extensions": [
+      "./cell-actions/index.ts"
+    ],
+    "changelogPath": "./CHANGELOG.md"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "check:patches": "node scripts/check-patches.ts",
+    "check": "npm run typecheck && npm run check:patches"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*",
+    "@earendil-works/pi-tui": "*"
+  },
+  "devDependencies": {
+    "@earendil-works/pi-coding-agent": "^1.9.0",
+    "@earendil-works/pi-tui": "^1.9.0",
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0"
+  }
+}
